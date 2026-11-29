@@ -9,6 +9,7 @@ import android.media.AudioAttributes
 import android.media.Ringtone
 import android.media.RingtoneManager
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -167,10 +168,9 @@ fun HomeScreen(
                                 .border(1.5.dp, GoldLight, RoundedCornerShape(18.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            androidx.compose.material3.Icon(
-                                painter = painterResource(id = R.drawable.ic_deenora_logo_vector),
+                            Image(
+                                painter = painterResource(id = R.drawable.dinak_logo),
                                 contentDescription = "Deenk",
-                                tint = Color.Unspecified,
                                 modifier = Modifier.size(54.dp)
                             )
                         }
