@@ -30,43 +30,38 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge()
 
-        val database =
-            AppDatabase.getDatabase(applicationContext)
-
-        val preferencesRepository =
-            UserPreferencesRepository(applicationContext)
-
-        PrayerNotificationHelper.createNotificationChannel(
-            applicationContext
-        )
-
-        PrayerWorkManagerScheduler.scheduleAllPrayerNotifications(
-            applicationContext
-        )
-        PrayerStatusService.start(applicationContext)
+        val database = AppDatabase.getDatabase(applicationContext)
+        val preferencesRepository = UserPreferencesRepository(applicationContext)
 
         setContent {
-
             LaunchedEffect(Unit) {
-
-                AdMobConsentManager.requestConsentAndInitialize(
-                    activity = this@MainActivity,
-                    onAdsReady = {
-                        MobileAds.initialize(this@MainActivity)
-                    }
-                )
+                // Show the app UI first. Optional background services must never
+                // prevent the first screen from appearing.
+                runCatching {
+                    PrayerNotificationHelper.createNotificationChannel(applicationContext)
+                }
+                runCatching {
+                    PrayerWorkManagerScheduler.scheduleAllPrayerNotifications(applicationContext)
+                }
+                runCatching {
+                    PrayerStatusService.start(applicationContext)
+                }
+                runCatching {
+                    AdMobConsentManager.requestConsentAndInitialize(
+                        activity = this@MainActivity,
+                        onAdsReady = {
+                            MobileAds.initialize(this@MainActivity)
+                        }
+                    )
+                }
             }
 
-            Column(
-                modifier = Modifier.fillMaxSize()
-            ) {
-
+            Column(modifier = Modifier.fillMaxSize()) {
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
                 ) {
-
                     DeenoraApp(
                         database = database,
                         preferencesRepository = preferencesRepository
@@ -79,7 +74,6 @@ class MainActivity : ComponentActivity() {
                         .navigationBarsPadding()
                         .padding(top = 4.dp)
                 ) {
-
                     DeenoraBannerAd()
                 }
             }
