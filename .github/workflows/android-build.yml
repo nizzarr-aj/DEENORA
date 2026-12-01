@@ -159,6 +159,29 @@ jobs:
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug --stacktrace
 
+      - name: Install and launch app on Android emulator (startup smoke test)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am force-stop com.deenora.app || true
+            adb logcat -c
+            adb shell am start -W -n com.deenora.app/.MainActivity
+            sleep 20
+            if ! adb shell pidof com.deenora.app >/dev/null; then
+              echo "APP PROCESS EXITED AFTER STARTUP; FATAL LOGS FOLLOW"
+              adb logcat -d -b all | grep -E -i "FATAL EXCEPTION|AndroidRuntime|Process: com.deenora.app|Fatal signal|CRASH" | tail -n 250 || true
+              exit 1
+            fi
+            echo "STARTUP SMOKE TEST PASSED: app process remained alive for 20 seconds."
+            adb logcat -d -b all | grep -E -i "FATAL EXCEPTION|AndroidRuntime|Process: com.deenora.app|Fatal signal|CRASH" | tail -n 80 || true
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
