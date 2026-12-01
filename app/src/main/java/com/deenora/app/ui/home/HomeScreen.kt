@@ -167,10 +167,10 @@ fun HomeScreen(
                                 .border(1.5.dp, GoldLight, RoundedCornerShape(18.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            androidx.compose.material3.Icon(
-                                painter = painterResource(id = R.drawable.ic_deenora_logo_vector),
-                                contentDescription = "Deenk",
-                                tint = Color.Unspecified,
+                            androidx.compose.foundation.Image(
+                                painter = painterResource(id = R.drawable.dinak_logo),
+                                contentDescription = "Dinak",
+                                contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                                 modifier = Modifier.size(54.dp)
                             )
                         }
