@@ -167,12 +167,10 @@ fun HomeScreen(
                                 .border(1.5.dp, GoldLight, RoundedCornerShape(18.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            androidx.compose.material3.Icon(
-                                painter = painterResource(id = R.drawable.ic_deenora_logo_vector),
-                                contentDescription = "Deenk",
-                                tint = Color.Unspecified,
-                                modifier = Modifier.size(54.dp)
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                                Text("☪", color = GoldLight, style = MaterialTheme.typography.titleLarge)
+                                Text("دينك", color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
+                            }
                         }
                     }
                 }
