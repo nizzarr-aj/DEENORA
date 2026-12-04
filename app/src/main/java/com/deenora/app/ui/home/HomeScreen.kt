@@ -162,14 +162,34 @@ fun HomeScreen(
                             )
                         }
                         Box(
-                            modifier = Modifier.size(58.dp).clip(RoundedCornerShape(18.dp))
-                                .background(Brush.linearGradient(listOf(Color(0xFF173D70), Color(0xFF071A36))))
+                            modifier = Modifier.size(width = 86.dp, height = 66.dp).clip(RoundedCornerShape(18.dp))
+                                .background(Color(0xFFF8F5EA))
                                 .border(1.5.dp, GoldLight, RoundedCornerShape(18.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                                Text("☪", color = GoldLight, style = MaterialTheme.typography.titleLarge)
-                                Text("دينك", color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "دينك",
+                                    color = Color(0xFF0B6B46),
+                                    fontSize = 27.sp,
+                                    fontWeight = FontWeight.Black,
+                                    maxLines = 1
+                                )
+                                Text(
+                                    text = "☾",
+                                    color = GoldLight,
+                                    fontSize = 38.sp,
+                                    modifier = Modifier.align(Alignment.BottomStart).padding(start = 1.dp, bottom = 0.dp)
+                                )
+                                Text(
+                                    text = "★",
+                                    color = GoldLight,
+                                    fontSize = 13.sp,
+                                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 5.dp)
+                                )
                             }
                         }
                     }
